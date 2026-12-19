@@ -5,7 +5,7 @@ An end-to-end data analytics project designed to evaluate IT service desk perfor
 
 ## Dashboard Preview
 
-![SupportPulse Dashboard](screenshots/dashboard_overview.png)
+![SupportPulse Dashboard](Screenshots/dashboard_overview.png)
 
 ## Business Objectives
 
@@ -127,7 +127,7 @@ SupportPulse/
 │   └── generate_dataset.ipynb
 ├── sql/
 │   └── helpdesk_analysis.sql
-├── powerbi/
+├── powerBI/
 │   └── SupportPulse_Dashboard.pbix
 ├── screenshots/
 │   └── dashboard_overview.png
