@@ -5,7 +5,7 @@ An end-to-end data analytics project designed to evaluate IT service desk perfor
 
 ## Dashboard Preview
 
-![SupportPulse Dashboard](Screenshots/dashboard_overview.png)
+![SupportPulse Dashboard](Screenshots/supportpulse_dashboard.png)
 
 ## Business Objectives
 
