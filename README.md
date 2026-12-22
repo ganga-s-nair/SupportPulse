@@ -127,10 +127,10 @@ SupportPulse/
 │   └── generate_dataset.ipynb
 ├── sql/
 │   └── helpdesk_analysis.sql
-├── powerBI/
+├── PowerBI/
 │   └── SupportPulse_Dashboard.pbix
-├── screenshots/
-│   └── dashboard_overview.png
+├── Screenshots/
+│   └── supportpulse_dashboard.png
 └── README.md
 ```
 
@@ -145,6 +145,7 @@ SupportPulse/
 ## Project Limitations
 
 - The dataset is synthetic and does not represent actual organisational performance.
+- Departments and support teams were assigned at random, so differences between them reflect chance and demonstrate the analysis method rather than real performance gaps.
 - The analysis focuses on tickets created during 2025, including tickets resolved after the end of 2025.
 - The original CSV is the authoritative dataset for the reported findings. Regenerating the dataset may produce different results.
 - Refreshing the Power BI dashboard requires configuring a local PostgreSQL connection.
