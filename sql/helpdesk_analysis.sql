@@ -11,7 +11,6 @@
 -- ============================================================
 
 
-i was by
 --get the first 10 rows/tickets from the table
 SELECT *
 FROM helpdesk_tickets
