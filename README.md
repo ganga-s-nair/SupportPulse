@@ -69,39 +69,32 @@ No real customer or organisational data was used.
 
 ## Key Business Insights
 
-### SLA Performance
+### The headline SLA rate hides overdue tickets
 
-Only 65.13% of completed tickets met their SLA targets, with 848 completed tickets breaching their assigned targets.
+65.13% of completed tickets met their SLA target. That rate leaves out open tickets, and 565 of the 568 unresolved tickets were already past their target at the end of 2025. Counting those as missed lowers SLA compliance to **52.85%**.
 
-### Ticket Backlog
+### Most breaches are narrow misses
 
-568 tickets remain unresolved, representing 18.93% of total ticket volume.
+Of the 848 breached tickets, 498 (59%) were resolved within 1.5 times their target. Another 138 (16%) took more than double the target.
 
-Medium-priority tickets account for the largest backlog, with 272 unresolved tickets.
+### Team differences are not statistically significant
 
-### Support Team Performance
+Application Support had the highest SLA compliance (69.05%) and Desktop Support the lowest (61.82%). A chi-square test gave 7.17 against a 5% critical value of 9.49 (4 degrees of freedom, p = 0.13), so a gap this size could easily be chance. Ranking teams on these figures would be misleading.
 
-Application Support achieved the highest SLA compliance rate at 69.05%, while Desktop Support recorded the lowest at 61.82%.
+### Backlog and demand
 
-### Department Performance
-
-Customer Service generated the highest ticket volume, with 399 tickets and 85 unresolved cases.
-
-Its backlog rate of 21.30% was the highest among the eight departments.
-
-### Monthly Performance
-
-December recorded the highest incoming ticket volume, with 267 tickets.
-
-July recorded the lowest monthly SLA compliance rate among resolution months in 2025, at 57.28%.
+- Medium-priority tickets make up the largest share of the backlog, with 272 of 568 unresolved tickets.
+- Customer Service raised the most tickets (399) and had the highest backlog rate (21.30%).
+- Monthly demand was steady, ranging from 232 tickets in September to 267 in December.
 
 ## Business Recommendations
 
-- Investigate the underlying causes of SLA breaches.
-- Prioritise unresolved critical and high-priority tickets.
-- Review Desktop Support workload and resolution processes.
-- Investigate recurring issues within Customer Service.
-- Establish regular monitoring of backlog and SLA performance.
+If this were a real service desk, the analysis would support these actions:
+
+1. **Report SLA compliance with overdue open tickets included**, alongside the completed-ticket rate, so that a growing backlog cannot hide behind a healthy headline figure.
+2. **Alert teams before a ticket reaches its target**, because most breaches are narrow misses that earlier action could prevent.
+3. **Review tickets that take more than double their target separately**, because they are likely to have different causes from narrow misses.
+4. **Avoid judging teams on small SLA gaps** until the differences are statistically meaningful.
 
 ## Data Quality Validation
 
@@ -126,7 +119,9 @@ SupportPulse/
 ├── python/
 │   └── generate_dataset.ipynb
 ├── sql/
-│   └── helpdesk_analysis.sql
+│   ├── create_table.sql
+│   ├── helpdesk_analysis.sql
+│   └── advanced_analysis.sql
 ├── PowerBI/
 │   └── SupportPulse_Dashboard.pbix
 ├── Screenshots/
@@ -138,14 +133,15 @@ SupportPulse/
 
 1. Download the repository.
 2. Explore the synthetic dataset in the data folder.
-3. Import the dataset into a PostgreSQL table named helpdesk_tickets using appropriate column data types.
-4. Execute the SQL analysis queries.
+3. Run `sql/create_table.sql`, then import `data/helpdesk_tickets.csv` into the `helpdesk_tickets` table.
+4. Run `sql/helpdesk_analysis.sql` for the core KPIs, then `sql/advanced_analysis.sql` for the deeper analysis.
 5. Open the Power BI dashboard using Power BI Desktop.
 
 ## Project Limitations
 
 - The dataset is synthetic and does not represent actual organisational performance.
 - Departments and support teams were assigned at random, so differences between them reflect chance and demonstrate the analysis method rather than real performance gaps.
+- Ticket statuses were also assigned at random, so older tickets are as likely to be open as recent ones. This makes the overdue backlog larger than a real service desk would normally show.
 - The analysis focuses on tickets created during 2025, including tickets resolved after the end of 2025.
 - The original CSV is the authoritative dataset for the reported findings. Regenerating the dataset may produce different results.
 - Refreshing the Power BI dashboard requires configuring a local PostgreSQL connection.
